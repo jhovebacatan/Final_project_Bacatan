@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}Research Dashboard | HeartRecovery Lab{% endblock %}
+{% block content %}
+<h1>Research Dashboard</h1>
+<p class="lead">{{ info.title }} &middot; Topic ID <b>{{ info.topic_id }}</b></p>
+
+<form method="post" action="{{ url_for('run_analysis') }}" class="run-form">
+  {{ action_form.hidden_tag() }}
+  <button class="btn" type="submit">&#9654; Run Analysis / Refresh Results</button>
+  {% if r %}<span class="small">Last run: {{ r.generated_at }} &middot; processing time {{ r.timing_seconds.total }} s</span>{% endif %}
+</form>
+
+{% if not r %}
+  <div class="card">
+    <h3>No results yet</h3>
+    <p>Place the dataset files in the <code>data/</code> folder (see README), then press
+       <b>Run Analysis</b>. The pipeline will clean the data, calculate the statistics and
+       create the graphs and animations.</p>
+  </div>
+{% else %}
+  {% set d = r.statistics.descriptive %}
+  <section class="cards">
+    <div class="stat"><span>Dataset</span><b>{{ r.dataset.name }}</b></div>
+    <div class="stat"><span>Selected subset</span><b>{{ r.filter.start_date }} to {{ r.filter.end_date }}</b></div>
+    <div class="stat"><span>Participants</span><b>{{ r.n_participants }}</b></div>
+    <div class="stat"><span>Recovery events analyzed</span><b>{{ r.n_events }}</b></div>
+    <div class="stat"><span>Mean HRR1</span><b>{{ "%.1f"|format(d.hrr1.mean) }} bpm</b></div>
+    <div class="stat"><span>Median HRR1</span><b>{{ "%.1f"|format(d.hrr1.median) }} bpm</b></div>
+  </section>
+
+  <div class="card">
+    <h3>Cleaning summary</h3>
+    <p>Raw heart-rate rows: <b>{{ r.raw_rows.heart_rate }}</b> &middot; raw intensity rows: <b>{{ r.raw_rows.intensity }}</b> &middot;
+       joined minutes: <b>{{ r.minute_rows }}</b> &middot; final recovery events: <b>{{ r.n_events }}</b>.
+       Full step-by-step table: <a href="{{ url_for('data_view') }}">Data view</a>.</p>
+  </div>
+
+  <div class="card">
+    <h3>Descriptive statistics (sample statistics, n = {{ r.n_events }})</h3>
+    <div class="table-wrap"><table>
+      <tr><th>Variable (unit)</th><th>Mean</th><th>Median</th><th>Std dev</th><th>Variance</th><th>IQR</th><th>Range</th><th>Skewness</th></tr>
+      {% for key, label, unit in [("peak_hr","Peak HR","bpm"),("hrr1","HRR1","bpm"),("hrr3","HRR3","bpm")] %}
+      {% set v = d[key] %}
+      <tr><td>{{ label }} ({{ unit }})</td><td>{{ "%.2f"|format(v.mean) }}</td><td>{{ "%.2f"|format(v.median) }}</td>
+          <td>{{ "%.2f"|format(v.std) }}</td><td>{{ "%.2f"|format(v.variance) }} bpm&sup2;</td><td>{{ "%.2f"|format(v.iqr) }}</td>
+          <td>{{ "%.2f"|format(v.range) }}</td><td>{% if v.skewness is not none %}{{ "%.2f"|format(v.skewness) }}{% else %}undefined{% endif %}</td></tr>
+      {% endfor %}
+    </table></div>
+    <p class="small">HRR1 / HRR3 = drop in heart rate 1 / 3 minutes after the exercise bout ended. IQR outlier rule on HRR1:
+       fences {{ "%.1f"|format(r.statistics.outliers_hrr1.lower_fence) }} to {{ "%.1f"|format(r.statistics.outliers_hrr1.upper_fence) }} bpm,
+       {{ r.statistics.outliers_hrr1.flagged_count }} flagged.</p>
+  </div>
+
+  <div class="card">
+    <h3>Static graphs</h3>
+    <div class="fig-grid">
+      <figure><img src="{{ url_for('serve_output', filename=r.files.static.hist) }}" alt="Histogram of HRR1">
+        <figcaption><b>Fig. 1</b> &mdash; {{ r.interpretations.hist }}</figcaption></figure>
+      <figure><img src="{{ url_for('serve_output', filename=r.files.static.box) }}" alt="Boxplot of HRR1 by group">
+        <figcaption><b>Fig. 2</b> &mdash; {{ r.interpretations.box }}</figcaption></figure>
+      <figure><img src="{{ url_for('serve_output', filename=r.files.static.scatter) }}" alt="Scatter of peak HR vs HRR1">
+        <figcaption><b>Fig. 3</b> &mdash; {{ r.interpretations.scatter }}</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Data animations (use Play / Pause below each animation)</h3>
+    <h4>Animation 1: recovery minute by minute</h4>
+    <iframe class="anim" src="{{ url_for('serve_output', filename=r.files.animations.recovery) }}" title="Animation 1"></iframe>
+    <p>{{ r.interpretations.anim1 }}</p>
+    <h4>Animation 2: events revealed over time</h4>
+    <iframe class="anim" src="{{ url_for('serve_output', filename=r.files.animations.cumulative) }}" title="Animation 2"></iframe>
+    <p>{{ r.interpretations.anim2 }}</p>
+  </div>
+
+  <div class="card">
+    <h3>Downloads</h3>
+    <ul>
+      <li><a href="{{ url_for('serve_output', filename='tables/recovery_events.csv') }}">recovery_events.csv</a></li>
+      <li><a href="{{ url_for('serve_output', filename='tables/cleaning_summary.csv') }}">cleaning_summary.csv</a></li>
+      <li><a href="{{ url_for('serve_output', filename='tables/descriptive_stats.csv') }}">descriptive_stats.csv</a></li>
+      <li><a href="{{ url_for('serve_output', filename='tables/group_comparison.csv') }}">group_comparison.csv</a></li>
+      <li><a href="{{ url_for('serve_output', filename=r.files.animations.recovery) }}">Animation 1 (HTML)</a> &middot;
+          <a href="{{ url_for('serve_output', filename=r.files.animations.cumulative) }}">Animation 2 (HTML)</a></li>
+    </ul>
+  </div>
+{% endif %}
+{% endblock %}

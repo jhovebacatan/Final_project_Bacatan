@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Data and Analysis View | HeartRecovery Lab{% endblock %}
+{% block content %}
+<h1>Dataset and Analysis View</h1>
+{% if not r %}
+  <div class="card"><p>No results yet. Go to the <a href="{{ url_for('dashboard') }}">dashboard</a> and press Run Analysis.</p></div>
+{% else %}
+  <div class="card">
+    <h3>Approved unique filter</h3>
+    <ul>
+      <li>Date range: <b>{{ r.filter.start_date }}</b> to <b>{{ r.filter.end_date }}</b> (applied at Stage 3, before cleaning)</li>
+      <li>Participants: <b>{{ r.filter.participant_ids }}</b></li>
+      <li>Minimum exercise bout: <b>{{ r.filter.min_bout_minutes }} minutes</b> (applied at event detection, Stage 4)</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Conversion results (Stage 2)</h3>
+    <div class="table-wrap"><table>
+      <tr><th>File</th><th>Rows in</th><th>Failed time</th><th>Failed ID</th><th>Failed value</th><th>Rows out</th></tr>
+      {% for c in r.conversions %}
+      <tr><td>{{ c.file }}</td><td>{{ c.rows_in }}</td><td>{{ c.failed_time }}</td><td>{{ c.failed_id }}</td><td>{{ c.failed_value }}</td><td>{{ c.rows_out }}</td></tr>
+      {% endfor %}
+    </table></div>
+  </div>
+
+  <div class="card">
+    <h3>Cleaning summary (row counts)</h3>
+    <div class="table-wrap"><table>
+      <tr><th>Stage</th><th>Action</th><th>Before</th><th>Removed</th><th>After</th><th>Note</th></tr>
+      {% for s in r.cleaning_steps %}
+      <tr><td>{{ s.stage }}</td><td>{{ s.action }}</td><td>{{ s.rows_before }}</td><td>{{ s.rows_removed }}</td><td>{{ s.rows_after }}</td><td>{{ s.note }}</td></tr>
+      {% endfor %}
+    </table></div>
+  </div>
+
+  <div class="card">
+    <h3>Cleaned data preview (first 15 recovery events)</h3>
+    <div class="table-wrap"><table>
+      <tr>{% for key in r.preview[0].keys() %}<th>{{ key }}</th>{% endfor %}</tr>
+      {% for row in r.preview %}
+      <tr>{% for key, val in row.items() %}<td>{{ val[:19] if key == 'bout_end_time' else (("%.1f"|format(val|float)) if key in ('peak_hr','hr_1min','hr_2min','hr_3min','hrr1','hrr2','hrr3') else val) }}</td>{% endfor %}</tr>
+      {% endfor %}
+    </table></div>
+    <p class="small">Units: heart rates and HRR in bpm; bout_minutes in minutes.</p>
+  </div>
+
+  <div class="card">
+    <h3>Comparison groups (HRR1, bpm)</h3>
+    <div class="table-wrap"><table>
+      <tr><th>Group</th><th>n</th><th>Mean</th><th>Median</th><th>Std dev</th><th>Variance (bpm&sup2;)</th></tr>
+      {% for name, v in r.statistics.groups.hrr1.items() %}
+      {% if v.mean is defined %}
+      <tr><td>{{ name }}</td><td>{{ v.count }}</td><td>{{ "%.2f"|format(v.mean) }}</td><td>{{ "%.2f"|format(v.median) }}</td><td>{{ "%.2f"|format(v.std) }}</td><td>{{ "%.2f"|format(v.variance) }}</td></tr>
+      {% else %}
+      <tr><td>{{ name }}</td><td>{{ v.count }}</td><td colspan="4">{{ v.note }}</td></tr>
+      {% endif %}
+      {% endfor %}
+    </table></div>
+    <p class="small">Moderate = intensity 2 at the end of the bout; Vigorous = intensity 3.</p>
+  </div>
+
+  <div class="card">
+    <h3>Correlations (Pearson r)</h3>
+    <ul>
+      {% for name, c in r.statistics.correlations.items() %}
+        {% if c.r is not none %}<li>{{ name }}: r = <b>{{ "%.3f"|format(c.r) }}</b> ({{ c.strength }}, n = {{ c.n }})</li>
+        {% else %}<li>{{ name }}: {{ c.note }}</li>{% endif %}
+      {% endfor %}
+    </ul>
+  </div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,503 @@
+{
+  "generated_at": "2026-12-06 23:11:19",
+  "topic_id": "BIO-01",
+  "title": "Heart Rate Recovery After Exercise Bouts in Wearable Fitbit Data",
+  "dataset": {
+    "name": "FitBit Fitness Tracker Data (Mobius, Kaggle)",
+    "url": "https://www.kaggle.com/datasets/arashnic/fitbit",
+    "license": "CC0: Public Domain (as stated on the Kaggle page; please re-check)"
+  },
+  "filter": {
+    "start_date": "2016-04-12",
+    "end_date": "2016-05-12",
+    "participant_ids": "all participants in the file",
+    "min_bout_minutes": 5
+  },
+  "raw_rows": {
+    "heart_rate": 2483658,
+    "intensity": 1325580
+  },
+  "minute_rows": 333146,
+  "n_participants": 13,
+  "n_events": 438,
+  "conversions": [
+    {
+      "file": "Heart rate file",
+      "rows_in": 2483658,
+      "failed_time": 0,
+      "failed_id": 0,
+      "failed_value": 0,
+      "rows_out": 2483658
+    },
+    {
+      "file": "Intensity file",
+      "rows_in": 1325580,
+      "failed_time": 0,
+      "failed_id": 0,
+      "failed_value": 0,
+      "rows_out": 1325580
+    }
+  ],
+  "cleaning_steps": [
+    {
+      "stage": "3 Filter",
+      "action": "HR: date range 2016-04-12 to 2016-05-12",
+      "rows_before": 2483658,
+      "rows_removed": 0,
+      "rows_after": 2483658,
+      "note": ""
+    },
+    {
+      "stage": "3 Filter",
+      "action": "Intensity: date range 2016-04-12 to 2016-05-12",
+      "rows_before": 1325580,
+      "rows_removed": 0,
+      "rows_after": 1325580,
+      "note": ""
+    },
+    {
+      "stage": "4 Clean",
+      "action": "HR: removed missing values",
+      "rows_before": 2483658,
+      "rows_removed": 0,
+      "rows_after": 2483658,
+      "note": ""
+    },
+    {
+      "stage": "4 Clean",
+      "action": "HR: removed duplicate readings",
+      "rows_before": 2483658,
+      "rows_removed": 0,
+      "rows_after": 2483658,
+      "note": ""
+    },
+    {
+      "stage": "4 Clean",
+      "action": "HR: flagged and excluded values outside 30-220 bpm",
+      "rows_before": 2483658,
+      "rows_removed": 0,
+      "rows_after": 2483658,
+      "note": "0 flagged"
+    },
+    {
+      "stage": "4 Clean",
+      "action": "Intensity: removed missing values",
+      "rows_before": 1325580,
+      "rows_removed": 0,
+      "rows_after": 1325580,
+      "note": ""
+    },
+    {
+      "stage": "4 Clean",
+      "action": "Intensity: removed duplicate minutes",
+      "rows_before": 1325580,
+      "rows_removed": 0,
+      "rows_after": 1325580,
+      "note": ""
+    },
+    {
+      "stage": "4 Clean",
+      "action": "Intensity: excluded values that are not 0, 1, 2 or 3",
+      "rows_before": 1325580,
+      "rows_removed": 0,
+      "rows_after": 1325580,
+      "note": ""
+    },
+    {
+      "stage": "4 Clean",
+      "action": "Joined HR minutes with intensity minutes (inner join)",
+      "rows_before": 333420,
+      "rows_removed": 274,
+      "rows_after": 333146,
+      "note": "HR minutes with no intensity row are excluded"
+    },
+    {
+      "stage": "4 Clean",
+      "action": "Exercise bouts found",
+      "rows_before": 1322,
+      "rows_removed": 0,
+      "rows_after": 1322,
+      "note": "count of bouts, not rows"
+    },
+    {
+      "stage": "4 Clean",
+      "action": "Bouts shorter than the minimum length excluded",
+      "rows_before": 1322,
+      "rows_removed": 573,
+      "rows_after": 749,
+      "note": ""
+    },
+    {
+      "stage": "4 Clean",
+      "action": "Bouts without 3 clean rest minutes afterwards excluded",
+      "rows_before": 749,
+      "rows_removed": 311,
+      "rows_after": 438,
+      "note": ""
+    }
+  ],
+  "event_counts": {
+    "bouts_found": 1322,
+    "too_short": 573,
+    "no_clean_recovery": 311,
+    "kept": 438
+  },
+  "statistics": {
+    "ddof": 1,
+    "n_events": 438,
+    "descriptive": {
+      "peak_hr": {
+        "count": 438,
+        "mean": 105.4630327536938,
+        "median": 105.3994708994709,
+        "std": 11.48629229757026,
+        "variance": 131.93491074522188,
+        "min": 73.6,
+        "max": 162.78571428571428,
+        "range": 89.18571428571428,
+        "iqr": 13.007440476190482,
+        "skewness": 0.6333019936370519
+      },
+      "hrr1": {
+        "count": 438,
+        "mean": 20.38117752206272,
+        "median": 17.72619047619048,
+        "std": 14.260186903657617,
+        "variance": 203.35293052724822,
+        "min": -7.760233918128648,
+        "max": 69.03571428571428,
+        "range": 76.79594820384293,
+        "iqr": 19.194940476190474,
+        "skewness": 0.8515802195004749
+      },
+      "hrr3": {
+        "count": 438,
+        "mean": 23.150321063633978,
+        "median": 22.016666666666666,
+        "std": 14.999206292555055,
+        "variance": 224.97618940662318,
+        "min": -11.900000000000006,
+        "max": 73.7,
+        "range": 85.60000000000001,
+        "iqr": 20.934679089026904,
+        "skewness": 0.48739766099174525
+      }
+    },
+    "outliers_hrr1": {
+      "q1": 9.398809523809522,
+      "q3": 28.593749999999996,
+      "iqr": 19.194940476190474,
+      "lower_fence": -19.39360119047619,
+      "upper_fence": 57.38616071428571,
+      "flagged_count": 7,
+      "flagged_percent": 1.5981735159817352
+    },
+    "correlations": {
+      "Peak HR vs HRR1": {
+        "r": 0.4583734466353232,
+        "strength": "moderate positive",
+        "n": 438
+      },
+      "HRR1 vs HRR3": {
+        "r": 0.8179522062914786,
+        "strength": "strong positive",
+        "n": 438
+      }
+    },
+    "groups": {
+      "hrr1": {
+        "Moderate": {
+          "count": 195,
+          "mean": 14.251136276624576,
+          "median": 13.049999999999997,
+          "std": 9.33670658129318,
+          "variance": 87.17408978516339,
+          "min": -2.910714285714292,
+          "max": 43.7,
+          "range": 46.610714285714295,
+          "iqr": 11.906832298136642,
+          "skewness": 0.8445264218097609
+        },
+        "Vigorous": {
+          "count": 243,
+          "mean": 25.30034642272296,
+          "median": 23.404761904761898,
+          "std": 15.580462310624053,
+          "variance": 242.7508058127766,
+          "min": -7.760233918128648,
+          "max": 69.03571428571428,
+          "range": 76.79594820384293,
+          "iqr": 22.19765512265512,
+          "skewness": 0.44336927388594793
+        }
+      },
+      "peak_hr": {
+        "Moderate": {
+          "count": 195,
+          "mean": 102.20514068342412,
+          "median": 102.25,
+          "std": 9.77643061222055,
+          "variance": 95.57859551556305,
+          "min": 78.0625,
+          "max": 124.71428571428571,
+          "range": 46.65178571428571,
+          "iqr": 13.54285714285713,
+          "skewness": -0.07132078200273399
+        },
+        "Vigorous": {
+          "count": 243,
+          "mean": 108.07739058786085,
+          "median": 107.16666666666667,
+          "std": 12.091717841709869,
+          "variance": 146.20964036352476,
+          "min": 73.6,
+          "max": 162.78571428571428,
+          "range": 89.18571428571428,
+          "iqr": 12.642857142857139,
+          "skewness": 0.7915021533428039
+        }
+      }
+    }
+  },
+  "interpretations": {
+    "hist": "Mean HRR1 is 20.4 bpm and the median is 17.7 bpm (SD = 14.3 bpm, n = 438). The distribution is right-skewed (a few large drops pull the mean up). The IQR rule flags 7 event(s) (1.6%). A flagged value is an unusual observation, not automatically a sensor fault.",
+    "box": "Group comparison of HRR1 - Moderate: n = 195, mean = 14.3 bpm, median = 13.0 bpm; Vigorous: n = 243, mean = 25.3 bpm, median = 23.4 bpm. Differences describe this sample only and do not prove that intensity causes the difference.",
+    "scatter": "Pearson r = 0.46 (moderate positive association, n = 438). Peak HR averaged 105.5 bpm. Correlation shows association only; it does not show that a higher peak causes a bigger drop.",
+    "anim1": "Each frame shows the average drop below the peak heart rate at 0, 1, 2 and 3 minutes after the exercise bout ended, for each intensity group. The vertical scale is fixed so the growing bars can be compared between frames.",
+    "anim2": "Each frame adds more recovery events in the order they happened (bout end time), from the first event to all 438 events. Axes are fixed so you can see how the HRR1 vs peak HR pattern builds up."
+  },
+  "preview": [
+    {
+      "event_no": "1",
+      "participant_id": "5577150313",
+      "bout_end_time": "2016-04-12 07:05:00",
+      "bout_minutes": "7",
+      "group": "Vigorous",
+      "peak_hr": "110.25",
+      "hr_1min": "58.0",
+      "hr_2min": "60.333333333333336",
+      "hr_3min": "61.0",
+      "hrr1": "52.25",
+      "hrr2": "49.916666666666664",
+      "hrr3": "49.25"
+    },
+    {
+      "event_no": "2",
+      "participant_id": "2347167796",
+      "bout_end_time": "2016-04-12 08:49:00",
+      "bout_minutes": "11",
+      "group": "Vigorous",
+      "peak_hr": "128.28571428571428",
+      "hr_1min": "110.375",
+      "hr_2min": "101.44444444444444",
+      "hr_3min": "96.66666666666667",
+      "hrr1": "17.910714285714278",
+      "hrr2": "26.841269841269835",
+      "hrr3": "31.619047619047606"
+    },
+    {
+      "event_no": "3",
+      "participant_id": "6962181067",
+      "bout_end_time": "2016-04-12 10:25:00",
+      "bout_minutes": "52",
+      "group": "Vigorous",
+      "peak_hr": "162.78571428571428",
+      "hr_1min": "99.66666666666667",
+      "hr_2min": "90.57142857142857",
+      "hr_3min": "95.5",
+      "hrr1": "63.119047619047606",
+      "hrr2": "72.21428571428571",
+      "hrr3": "67.28571428571428"
+    },
+    {
+      "event_no": "4",
+      "participant_id": "5577150313",
+      "bout_end_time": "2016-04-12 11:58:00",
+      "bout_minutes": "16",
+      "group": "Vigorous",
+      "peak_hr": "120.28571428571429",
+      "hr_1min": "60.6",
+      "hr_2min": "58.5",
+      "hr_3min": "61.8",
+      "hrr1": "59.68571428571429",
+      "hrr2": "61.78571428571429",
+      "hrr3": "58.485714285714295"
+    },
+    {
+      "event_no": "5",
+      "participant_id": "2022484408",
+      "bout_end_time": "2016-04-12 14:28:00",
+      "bout_minutes": "10",
+      "group": "Moderate",
+      "peak_hr": "83.57142857142857",
+      "hr_1min": "76.42857142857143",
+      "hr_2min": "76.3",
+      "hr_3min": "81.66666666666667",
+      "hrr1": "7.142857142857139",
+      "hrr2": "7.271428571428572",
+      "hrr3": "1.904761904761898"
+    },
+    {
+      "event_no": "6",
+      "participant_id": "5553957443",
+      "bout_end_time": "2016-04-12 16:57:00",
+      "bout_minutes": "14",
+      "group": "Vigorous",
+      "peak_hr": "91.55555555555556",
+      "hr_1min": "69.125",
+      "hr_2min": "63.5",
+      "hr_3min": "60.5",
+      "hrr1": "22.430555555555557",
+      "hrr2": "28.055555555555557",
+      "hrr3": "31.055555555555557"
+    },
+    {
+      "event_no": "7",
+      "participant_id": "5577150313",
+      "bout_end_time": "2016-04-12 17:03:00",
+      "bout_minutes": "17",
+      "group": "Vigorous",
+      "peak_hr": "113.5",
+      "hr_1min": "89.4",
+      "hr_2min": "87.6",
+      "hr_3min": "86.33333333333333",
+      "hrr1": "24.099999999999994",
+      "hrr2": "25.900000000000006",
+      "hrr3": "27.16666666666667"
+    },
+    {
+      "event_no": "8",
+      "participant_id": "5577150313",
+      "bout_end_time": "2016-04-12 19:30:00",
+      "bout_minutes": "11",
+      "group": "Vigorous",
+      "peak_hr": "108.44444444444444",
+      "hr_1min": "74.16666666666667",
+      "hr_2min": "74.8",
+      "hr_3min": "79.28571428571429",
+      "hrr1": "34.27777777777777",
+      "hrr2": "33.644444444444446",
+      "hrr3": "29.15873015873015"
+    },
+    {
+      "event_no": "9",
+      "participant_id": "6962181067",
+      "bout_end_time": "2016-04-12 19:31:00",
+      "bout_minutes": "12",
+      "group": "Moderate",
+      "peak_hr": "107.55555555555556",
+      "hr_1min": "88.83333333333333",
+      "hr_2min": "86.85714285714286",
+      "hr_3min": "87.33333333333333",
+      "hrr1": "18.72222222222223",
+      "hrr2": "20.698412698412696",
+      "hrr3": "20.22222222222223"
+    },
+    {
+      "event_no": "10",
+      "participant_id": "5577150313",
+      "bout_end_time": "2016-04-12 19:52:00",
+      "bout_minutes": "14",
+      "group": "Vigorous",
+      "peak_hr": "111.16666666666667",
+      "hr_1min": "84.16666666666667",
+      "hr_2min": "77.85714285714286",
+      "hr_3min": "58.333333333333336",
+      "hrr1": "27.0",
+      "hrr2": "33.30952380952381",
+      "hrr3": "52.833333333333336"
+    },
+    {
+      "event_no": "11",
+      "participant_id": "2347167796",
+      "bout_end_time": "2016-04-13 07:46:00",
+      "bout_minutes": "23",
+      "group": "Moderate",
+      "peak_hr": "91.0",
+      "hr_1min": "86.88888888888889",
+      "hr_2min": "84.0",
+      "hr_3min": "81.0",
+      "hrr1": "4.111111111111114",
+      "hrr2": "7.0",
+      "hrr3": "10.0"
+    },
+    {
+      "event_no": "12",
+      "participant_id": "2022484408",
+      "bout_end_time": "2016-04-13 09:48:00",
+      "bout_minutes": "48",
+      "group": "Vigorous",
+      "peak_hr": "112.27272727272727",
+      "hr_1min": "93.8",
+      "hr_2min": "91.0",
+      "hr_3min": "90.0",
+      "hrr1": "18.47272727272727",
+      "hrr2": "21.272727272727266",
+      "hrr3": "22.272727272727266"
+    },
+    {
+      "event_no": "13",
+      "participant_id": "8877689391",
+      "bout_end_time": "2016-04-13 12:43:00",
+      "bout_minutes": "34",
+      "group": "Vigorous",
+      "peak_hr": "98.875",
+      "hr_1min": "81.625",
+      "hr_2min": "73.0",
+      "hr_3min": "69.4",
+      "hrr1": "17.25",
+      "hrr2": "25.875",
+      "hrr3": "29.474999999999994"
+    },
+    {
+      "event_no": "14",
+      "participant_id": "2347167796",
+      "bout_end_time": "2016-04-13 13:20:00",
+      "bout_minutes": "10",
+      "group": "Moderate",
+      "peak_hr": "89.36363636363636",
+      "hr_1min": "72.25",
+      "hr_2min": "82.5",
+      "hr_3min": "79.22222222222223",
+      "hrr1": "17.11363636363636",
+      "hrr2": "6.86363636363636",
+      "hrr3": "10.141414141414131"
+    },
+    {
+      "event_no": "15",
+      "participant_id": "4558609924",
+      "bout_end_time": "2016-04-13 17:10:00",
+      "bout_minutes": "26",
+      "group": "Vigorous",
+      "peak_hr": "101.625",
+      "hr_1min": "95.0",
+      "hr_2min": "101.25",
+      "hr_3min": "96.125",
+      "hrr1": "6.625",
+      "hrr2": "0.375",
+      "hrr3": "5.5"
+    }
+  ],
+  "files": {
+    "static": {
+      "hist": "static/fig1_hrr1_histogram.png",
+      "box": "static/fig2_hrr1_boxplot.png",
+      "scatter": "static/fig3_peak_vs_hrr1_scatter.png"
+    },
+    "animations": {
+      "recovery": "animations/anim1_recovery_by_minute.html",
+      "cumulative": "animations/anim2_events_over_time.html"
+    }
+  },
+  "timing_seconds": {
+    "1_load": 3.477,
+    "2_standardize": 10.804,
+    "3_filter": 0.04,
+    "4_clean": 3.472,
+    "5_analyze": 0.008,
+    "6_visualize": 2.896,
+    "8_export": 0.985,
+    "total": 21.683
+  },
+  "ddof_note": "Sample statistics (ddof=1)."
+}

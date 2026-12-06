@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Home | HeartRecovery Lab{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="tag">Topic ID: {{ info.topic_id }} &middot; Biomedical and Wearable Systems</p>
+  <h1>{{ info.title }}</h1>
+  {% include "_ecg.html" %}
+  <p class="lead"><strong>Engineering problem:</strong> After exercise stops, the heart rate falls.
+    How fast it falls (heart rate recovery, HRR) is a common indicator in exercise physiology.
+    Wearables record heart rate all day, but the raw data is large and messy.</p>
+  <p class="lead"><strong>Purpose of this application:</strong> It loads Fitbit heart-rate and activity data,
+    cleans it, finds exercise bouts, measures how many beats per minute (bpm) the heart rate drops
+    in the minutes after each bout, and shows the statistics, graphs and animations.</p>
+  <p class="note">This is a student data-analysis project. It does not diagnose any medical condition.</p>
+  {% if current_user.is_authenticated %}
+    <a class="btn" href="{{ url_for('dashboard') }}">Open Research Dashboard</a>
+  {% else %}
+    <a class="btn" href="{{ url_for('login') }}">Sign in</a>
+    <a class="btn ghost" href="{{ url_for('register') }}">Create account</a>
+  {% endif %}
+</section>
+{% endblock %}

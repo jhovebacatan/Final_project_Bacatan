@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% from "_macros.html" import field %}
+{% block title %}Sign In | HeartRecovery Lab{% endblock %}
+{% block body_class %}auth{% endblock %}
+{% block content %}
+<div class="auth-wrap">
+  <div class="bubbles"><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="card auth-card">
+    <div class="pulse-heart">&#9829;</div>
+    {% include "_ecg.html" %}
+    <h2>Welcome back</h2>
+    <form method="post" novalidate>
+      {{ form.hidden_tag() }}
+      {{ field(form.email) }}
+      {{ field(form.password) }}
+      {{ form.submit(class="btn full") }}
+    </form>
+    <p class="small">No account yet? <a href="{{ url_for('register') }}">Sign up</a></p>
+  </div>
+</div>
+{% endblock %}

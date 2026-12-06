@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Methodology | HeartRecovery Lab{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>About and Methodology</h2>
+  <h3>Dataset</h3>
+  <p>{{ info.dataset_name }} &mdash; <a href="{{ info.dataset_url }}" target="_blank" rel="noopener">{{ info.dataset_url }}</a><br>
+     License: {{ info.dataset_license }}. Files used: <code>heartrate_seconds_merged.csv</code> (heart rate in bpm
+     every few seconds) and <code>minuteIntensitiesNarrow_merged.csv</code> (activity intensity 0&ndash;3 per minute).
+     The data are measured by consumer Fitbit devices.</p>
+  <h3>Unique filter</h3>
+  <p>Readings from {{ info.start_date }} to {{ info.end_date }}{% if info.participant_ids %} for participant IDs {{ info.participant_ids }}{% endif %}.
+     An exercise bout must last at least {{ info.min_bout_minutes }} consecutive minutes of intensity &ge; {{ info.active_level }}.</p>
+  <h3>Processing steps</h3>
+  <ol>
+    <li><b>Load</b> the two CSV files and check the required columns.</li>
+    <li><b>Standardize</b> numbers and dates; rows that fail conversion are counted and removed.</li>
+    <li><b>Filter</b> using the unique filter above.</li>
+    <li><b>Clean</b>: remove missing values and duplicates, exclude heart rates outside {{ info.min_hr }}&ndash;{{ info.max_hr }} bpm, average to 1-minute values.</li>
+    <li><b>Analyze</b> with NumPy: mean, median, standard deviation, variance (sample, ddof = 1), skewness, IQR outliers, Pearson correlation, group comparison.</li>
+    <li><b>Visualize</b>: 3 static graphs (Matplotlib) and 2 animations (Plotly).</li>
+    <li><b>Present</b> everything in protected Flask pages.</li>
+    <li><b>Export</b> cleaned data, tables, graphs and animations to <code>outputs/</code>.</li>
+  </ol>
+  <h3>Heart rate recovery definition</h3>
+  <p>HRR<sub>k</sub> = HR<sub>peak</sub> &minus; HR<sub>k min after exercise</sub>, for k = 1, 2, 3.
+     HR<sub>peak</sub> is the highest 1-minute average heart rate in the last {{ info.peak_window }} minutes of the bout.
+     Groups: <b>Vigorous</b> (intensity 3 at the end of the bout) and <b>Moderate</b> (otherwise).</p>
+  <h3>Application features</h3>
+  <p>Animated sign-up, sign-in and sign-out pages, hashed passwords, form validation, CSRF protection,
+     protected routes, a Run Analysis button, a data view, and in-page graphs and animations.</p>
+  <h3>Limitations</h3>
+  <ul>
+    <li>Small sample from a consumer wearable; results describe this sample only.</li>
+    <li>Heart rate is optical and averaged per minute, so fast changes are smoothed.</li>
+    <li>Exercise is inferred from Fitbit intensity levels, not a controlled test.</li>
+    <li>Association is not causation, and a statistical outlier is not automatically a fault.</li>
+  </ul>
+  <h3>Relationship to the research paper</h3>
+  <p>The IEEE paper reports the same subset, definitions, tables and figures that this dashboard shows.</p>
+</div>
+{% endblock %}

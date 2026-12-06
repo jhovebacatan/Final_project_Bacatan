@@ -1,0 +1,13 @@
+stage,action,rows_before,rows_removed,rows_after,note
+3 Filter,HR: date range 2016-04-12 to 2016-05-12,2483658,0,2483658,
+3 Filter,Intensity: date range 2016-04-12 to 2016-05-12,1325580,0,1325580,
+4 Clean,HR: removed missing values,2483658,0,2483658,
+4 Clean,HR: removed duplicate readings,2483658,0,2483658,
+4 Clean,HR: flagged and excluded values outside 30-220 bpm,2483658,0,2483658,0 flagged
+4 Clean,Intensity: removed missing values,1325580,0,1325580,
+4 Clean,Intensity: removed duplicate minutes,1325580,0,1325580,
+4 Clean,"Intensity: excluded values that are not 0, 1, 2 or 3",1325580,0,1325580,
+4 Clean,Joined HR minutes with intensity minutes (inner join),333420,274,333146,HR minutes with no intensity row are excluded
+4 Clean,Exercise bouts found,1322,0,1322,"count of bouts, not rows"
+4 Clean,Bouts shorter than the minimum length excluded,1322,573,749,
+4 Clean,Bouts without 3 clean rest minutes afterwards excluded,749,311,438,
